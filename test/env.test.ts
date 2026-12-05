@@ -1,60 +1,32 @@
 import { expect, test } from "bun:test";
-import { mkdtemp, rm, writeFile } from "node:fs/promises";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
-import { loadOllamaApiUrl } from "env";
+import { getOllamaApiUrl } from "env";
 
-async function withEnvFiles(
-  defaultContents: string,
-  localContents: string | undefined,
-  run: (directory: string) => Promise<void>,
-) {
-  const directory = await mkdtemp(join(tmpdir(), "ollama-env-test-"));
+test("returns the configured Ollama API URL", () => {
+  const previousApiUrl = process.env.OLLAMA_API_URL;
+  process.env.OLLAMA_API_URL = "http://ollama.test/api";
+
   try {
-    await writeFile(join(directory, ".env.default"), defaultContents);
-    if (localContents !== undefined) {
-      await writeFile(join(directory, ".env"), localContents);
-    }
-    await run(directory);
+    expect(getOllamaApiUrl()).toBe("http://ollama.test/api");
   } finally {
-    await rm(directory, { recursive: true, force: true });
+    if (previousApiUrl === undefined) {
+      delete process.env.OLLAMA_API_URL;
+    } else {
+      process.env.OLLAMA_API_URL = previousApiUrl;
+    }
   }
-}
-
-test("uses OLLAMA_API_URL from local .env over .env.default", async () => {
-  await withEnvFiles(
-    "OLLAMA_API_URL=http://default.test/api\n",
-    'OLLAMA_API_URL="http://local.test/api"\n',
-    async (directory) => {
-      expect(await loadOllamaApiUrl(directory, {})).toBe(
-        "http://local.test/api",
-      );
-    },
-  );
 });
 
-test("uses the .env.default value when local .env is absent", async () => {
-  await withEnvFiles(
-    "OLLAMA_API_URL=http://default.test/api\n",
-    undefined,
-    async (directory) => {
-      expect(await loadOllamaApiUrl(directory, {})).toBe(
-        "http://default.test/api",
-      );
-    },
-  );
-});
+test("explains how to set a missing Ollama API URL", () => {
+  const previousApiUrl = process.env.OLLAMA_API_URL;
+  delete process.env.OLLAMA_API_URL;
 
-test("uses an explicitly provided environment variable before env files", async () => {
-  await withEnvFiles(
-    "OLLAMA_API_URL=http://default.test/api\n",
-    "OLLAMA_API_URL=http://local.test/api\n",
-    async (directory) => {
-      expect(
-        await loadOllamaApiUrl(directory, {
-          OLLAMA_API_URL: "http://shell.test/api",
-        }),
-      ).toBe("http://shell.test/api");
-    },
-  );
+  try {
+    expect(() => getOllamaApiUrl()).toThrow(
+      "OLLAMA_API_URL is not set; copy .env.default to .env",
+    );
+  } finally {
+    if (previousApiUrl !== undefined) {
+      process.env.OLLAMA_API_URL = previousApiUrl;
+    }
+  }
 });

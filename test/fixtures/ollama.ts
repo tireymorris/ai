@@ -1,0 +1,21 @@
+export const tagsResponse = {
+  models: [
+    {
+      name: "qwen3:0.6b",
+      model: "qwen3:0.6b",
+      modified_at: "2026-12-05T15:08:30.713288899-06:00",
+      size: 522653767,
+      digest:
+        "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+      details: {
+        parent_model: "",
+        format: "gguf",
+        family: "qwen3",
+        families: ["qwen3"],
+        parameter_size: "751.63M",
+        quantization_level: "Q4_K_M",
+      },
+      capabilities: ["completion", "tools", "thinking"],
+    },
+  ],
+};

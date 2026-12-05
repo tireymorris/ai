@@ -1,11 +1,11 @@
 import type Model from "model";
-import { OLLAMA_API_URL } from "env";
+import { getOllamaApiUrl } from "env";
 import { fetchAndParse } from "fetch";
 import { mapParser, parseArrayOf, parseAs, parseProperty } from "parse";
 
 export async function models(): Promise<Model[]> {
   return fetchAndParse(
-    `${OLLAMA_API_URL}/tags`,
+    `${getOllamaApiUrl()}/tags`,
     parseProperty("models", parseArrayOf(parseOllamaModel)),
     "Ollama request",
   );
