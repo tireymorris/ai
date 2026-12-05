@@ -1,10 +1,10 @@
 import type Model from "model";
 import { getOllamaApiUrl } from "env";
-import { fetchAndParse } from "fetch";
+import { get } from "fetch";
 import parse from "parse";
 
 export async function fetchOllamaModels(): Promise<Model[]> {
-  return fetchAndParse(
+  return get(
     `${getOllamaApiUrl()}/tags`,
     parse.property("models", parse.arrayOf(parseOllamaModel)),
     "Ollama request",

@@ -1,24 +1,46 @@
 import { expect, spyOn, test } from "bun:test";
-import { fetchAndParse } from "fetch";
-import { parseAs } from "parse";
+import { get, post } from "fetch";
+import parse from "parse";
 
-const isNumber = (value: unknown): value is number => typeof value === "number";
-
-test("fetchAndParse parses a successful JSON response", async () => {
+test("get parses a successful JSON response", async () => {
   const fetchSpy = spyOn(globalThis, "fetch").mockResolvedValue(
     Response.json(42),
   );
 
   try {
-    const parseAnswer = parseAs(isNumber);
-    const result = await fetchAndParse("https://example.test", parseAnswer);
+    const result = await get("https://example.test", parse.number());
     expect(result).toBe(42);
+    expect(fetchSpy).toHaveBeenCalledWith("https://example.test");
   } finally {
     fetchSpy.mockRestore();
   }
 });
 
-test("fetchAndParse reports unsuccessful HTTP responses", async () => {
+test("post sends JSON and parses the response", async () => {
+  const fetchSpy = spyOn(globalThis, "fetch").mockResolvedValue(
+    Response.json(42),
+  );
+  const body = { prompt: "hello" };
+
+  try {
+    const result = await post(
+      "https://example.test",
+      body,
+      parse.number(),
+    );
+
+    expect(result).toBe(42);
+    expect(fetchSpy).toHaveBeenCalledWith("https://example.test", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+  } finally {
+    fetchSpy.mockRestore();
+  }
+});
+
+test("get reports unsuccessful HTTP responses", async () => {
   const fetchSpy = spyOn(globalThis, "fetch").mockResolvedValue(
     new Response(null, { status: 503 }),
   );
@@ -26,9 +48,9 @@ test("fetchAndParse reports unsuccessful HTTP responses", async () => {
   try {
     let caughtError: unknown;
     try {
-      await fetchAndParse(
+      await get(
         "https://example.test",
-        parseAs(isNumber),
+        parse.number(),
         "Example API",
       );
     } catch (error) {
@@ -37,7 +59,7 @@ test("fetchAndParse reports unsuccessful HTTP responses", async () => {
 
     expect(caughtError).toBeInstanceOf(Error);
     if (!(caughtError instanceof Error)) {
-      throw new Error("Expected fetchAndParse to reject");
+      throw new Error("Expected get to reject");
     }
     expect(caughtError.message).toBe("Example API failed: 503");
   } finally {
