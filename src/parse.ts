@@ -11,6 +11,13 @@ export function parseAs<T>(isT: Validator<T>): Parser<T> {
   };
 }
 
+export function mapParser<T, U>(
+  parseValue: Parser<T>,
+  map: (value: T) => U,
+): Parser<U> {
+  return (value) => map(parseValue(value));
+}
+
 export function parseArrayOf<T>(parseT: Parser<T>): Parser<T[]> {
   return (value) => {
     if (!Array.isArray(value)) {

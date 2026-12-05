@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { models } from "../src/ollama.ts";
+import { models } from "ollama";
 
 test("can list models", async () => {
   expect(await models()).toEqual([

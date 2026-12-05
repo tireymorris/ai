@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { parseArrayOf, parseAs, parseProperty } from "../src/parse.ts";
+import { mapParser, parseArrayOf, parseAs, parseProperty } from "parse";
 
 const isString = (value: unknown): value is string => typeof value === "string";
 const parseString = parseAs(isString);
@@ -11,6 +11,15 @@ describe("parseAs", () => {
 
   test("throws when a value fails its validator", () => {
     expect(() => parseString(42)).toThrow("Invalid data");
+  });
+});
+
+describe("mapParser", () => {
+  test("transforms a parsed value and composes with array parsing", () => {
+    const parseStringLength = mapParser(parseString, (value) => value.length);
+
+    expect(parseArrayOf(parseStringLength)(["hi", "hello"])).toEqual([2, 5]);
+    expect(() => parseStringLength(42)).toThrow("Invalid data");
   });
 });
 
