@@ -1,6 +1,8 @@
 import { expect, test } from "bun:test";
-import { OllamaProvider } from "../src/ollama.ts";
+import { models } from "../src/ollama.ts";
 
-test("creates an OllamaProvider", () => {
-  expect(new OllamaProvider()).toBeInstanceOf(OllamaProvider);
+test("can list models", async () => {
+  expect(await models()).toEqual([
+    { name: "qwen3:0.6b", thinking: true, toolCalling: true },
+  ]);
 });
