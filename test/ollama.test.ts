@@ -1,5 +1,5 @@
 import { expect, spyOn, test } from "bun:test";
-import { models } from "ollama";
+import { fetchOllamaModels } from "ollama";
 import { tagsResponse } from "./fixtures/ollama";
 
 function mockOllamaApi() {
@@ -22,11 +22,11 @@ function mockOllamaApi() {
   };
 }
 
-test("maps Ollama tag responses to app models", async () => {
+test("fetchOllamaModels maps Ollama tag responses to app models", async () => {
   const ollamaApi = mockOllamaApi();
 
   try {
-    expect(await models()).toEqual([
+    expect(await fetchOllamaModels()).toEqual([
       { name: "qwen3:0.6b", thinking: true, toolCalling: true },
     ]);
   } finally {
@@ -34,11 +34,11 @@ test("maps Ollama tag responses to app models", async () => {
   }
 });
 
-test("requests the tags endpoint using the configured API URL", async () => {
+test("fetchOllamaModels requests the tags endpoint using the configured API URL", async () => {
   const ollamaApi = mockOllamaApi();
 
   try {
-    await models();
+    await fetchOllamaModels();
     expect(ollamaApi.fetchSpy).toHaveBeenCalledWith(
       "http://ollama.test/api/tags",
     );
