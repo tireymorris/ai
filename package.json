@@ -10,6 +10,11 @@
     "typescript": "^7"
   },
   "scripts": {
-    "format": "bunx prettier --write ."
+    "format": "bunx prettier --write .",
+    "check:types": "bunx tsc --noEmit",
+    "check:format": "bunx prettier --check .",
+    "check:test": "bun test",
+    "checks": "bun run check:types && bun run check:format && bun run check:test",
+    "prepare": "git config core.hooksPath .githooks"
   }
 }
