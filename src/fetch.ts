@@ -32,9 +32,10 @@ async function fetchAndParse<T>(
   requestLabel: string,
   init?: RequestInit,
 ): Promise<T> {
-  const response = init === undefined
-    ? await globalThis.fetch(input)
-    : await globalThis.fetch(input, init);
+  const response =
+    init === undefined
+      ? await globalThis.fetch(input)
+      : await globalThis.fetch(input, init);
 
   if (!response.ok) {
     throw new Error(`${requestLabel} failed: ${response.status}`);

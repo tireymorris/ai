@@ -23,11 +23,7 @@ test("post sends JSON and parses the response", async () => {
   const body = { prompt: "hello" };
 
   try {
-    const result = await post(
-      "https://example.test",
-      body,
-      parse.number(),
-    );
+    const result = await post("https://example.test", body, parse.number());
 
     expect(result).toBe(42);
     expect(fetchSpy).toHaveBeenCalledWith("https://example.test", {
@@ -48,11 +44,7 @@ test("get reports unsuccessful HTTP responses", async () => {
   try {
     let caughtError: unknown;
     try {
-      await get(
-        "https://example.test",
-        parse.number(),
-        "Example API",
-      );
+      await get("https://example.test", parse.number(), "Example API");
     } catch (error) {
       caughtError = error;
     }
