@@ -10,11 +10,13 @@
     "typescript": "^7"
   },
   "scripts": {
-    "format": "bunx prettier --write .",
-    "check:types": "bunx tsc --noEmit",
     "check:format": "bunx prettier --check .",
     "check:test": "bun test",
+    "check:types": "bunx tsc --noEmit",
     "checks": "bun check:types && bun check:format && bun check:test",
+    "compile": "bun build --compile --outfile=chat index.ts",
+    "format": "bunx prettier --write .",
+    "main": "bun run index.ts",
     "prepare": "git config core.hooksPath .githooks"
   }
 }

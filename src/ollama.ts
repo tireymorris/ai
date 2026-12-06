@@ -1,4 +1,4 @@
-import type Model from "model";
+import { type Model, type Message } from "model";
 import { getOllamaApiUrl } from "env";
 import { get, post } from "fetch";
 import parse from "parse";
@@ -13,15 +13,12 @@ export async function models(): Promise<Model[]> {
 
 export async function chat(
   model: Model,
-  message: string,
-  previousMessages: string[] = [],
+  message: Message,
+  previousMessages: Message[] = [],
 ) {
   if (!model.completion) throw new Error("Model does not support completion");
 
-  const messages = [...previousMessages, message].map((content) => ({
-    role: "user",
-    content,
-  }));
+  const messages = [...previousMessages, message];
 
   const response = await post(
     `${getOllamaApiUrl()}/chat`,

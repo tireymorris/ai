@@ -1,6 +1,6 @@
 import { describe, expect, spyOn, test } from "bun:test";
 import { chat, models } from "ollama";
-import type Model from "model";
+import { toAssistantMessage, toUserMessage, type Model } from "model";
 import { chatResponse, tagsResponse } from "./fixtures/ollama";
 
 function mockOllamaApi(response: unknown = tagsResponse) {
@@ -36,7 +36,9 @@ describe("chat", () => {
     const ollamaApi = mockOllamaApi(chatResponse);
 
     try {
-      const result = await chat(chatModel, "Hello!", ["Hi there"]);
+      const result = await chat(chatModel, toUserMessage("Hello!"), [
+        toAssistantMessage("Hi there"),
+      ]);
 
       expect(ollamaApi.fetchSpy).toHaveBeenCalledWith(
         "http://ollama.test/api/chat",
@@ -46,7 +48,7 @@ describe("chat", () => {
           body: JSON.stringify({
             model: "qwen3:0.6b",
             messages: [
-              { role: "user", content: "Hi there" },
+              { role: "assistant", content: "Hi there" },
               { role: "user", content: "Hello!" },
             ],
             stream: false,
@@ -69,7 +71,7 @@ describe("chat", () => {
 
     try {
       expect(
-        chat({ ...chatModel, completion: false }, "Hello!"),
+        chat({ ...chatModel, completion: false }, toUserMessage("Hello!")),
       ).rejects.toThrow("Model does not support completion");
       expect(ollamaApi.fetchSpy).not.toHaveBeenCalled();
     } finally {

@@ -1,6 +1,4 @@
-import { models } from "ollama";
-
-export default interface Model {
+export interface Model {
   name: string;
   completion: boolean;
   embedding: boolean;
@@ -8,15 +6,15 @@ export default interface Model {
   thinking: boolean;
 }
 
-interface ModelProvider {
-  models: Model[];
+export interface Message {
+  role: "user" | "assistant";
+  content: string;
 }
 
-export class OllamaProvider implements ModelProvider {
-  private constructor(public models: Model[]) {}
+export const toUserMessage = (content: string): Message => {
+  return { role: "user", content };
+};
 
-  static async create(): Promise<OllamaProvider> {
-    const loadedModels = await models();
-    return new OllamaProvider(loadedModels);
-  }
-}
+export const toAssistantMessage = (content: string): Message => {
+  return { role: "assistant", content };
+};
