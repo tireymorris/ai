@@ -18,6 +18,8 @@ const parseOllamaModel = parse.map(
   }),
   ({ name, capabilities }): Model => ({
     name,
+    completion: capabilities.includes("completion"),
+    embedding: capabilities.includes("embedding"),
     thinking: capabilities.includes("thinking"),
     toolCalling: capabilities.includes("tools"),
   }),

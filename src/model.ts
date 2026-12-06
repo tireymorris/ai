@@ -2,6 +2,8 @@ import { fetchOllamaModels } from "ollama";
 
 export default interface Model {
   name: string;
+  completion: boolean;
+  embedding: boolean;
   toolCalling: boolean;
   thinking: boolean;
 }

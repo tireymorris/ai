@@ -12,8 +12,10 @@ test("creates a provider with its models loaded", async () => {
   try {
     const provider = await OllamaProvider.create();
 
-    expect(provider.models).toEqual([
-      { name: "qwen3:0.6b", thinking: true, toolCalling: true },
+    expect(provider.models.map((model) => model.name)).toEqual([
+      "gemma3:270m",
+      "embeddinggemma:latest",
+      "qwen3.8:27b-mlx",
     ]);
     expect(fetchSpy).toHaveBeenCalledWith("http://ollama.test/api/tags");
   } finally {

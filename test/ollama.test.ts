@@ -27,7 +27,27 @@ test("fetchOllamaModels maps Ollama tag responses to app models", async () => {
 
   try {
     expect(await fetchOllamaModels()).toEqual([
-      { name: "qwen3:0.6b", thinking: true, toolCalling: true },
+      {
+        name: "gemma3:270m",
+        completion: true,
+        embedding: false,
+        thinking: false,
+        toolCalling: false,
+      },
+      {
+        name: "embeddinggemma:latest",
+        completion: false,
+        embedding: true,
+        thinking: false,
+        toolCalling: false,
+      },
+      {
+        name: "qwen3.8:27b-mlx",
+        completion: true,
+        embedding: false,
+        thinking: true,
+        toolCalling: true,
+      },
     ]);
   } finally {
     ollamaApi.restore();
@@ -41,7 +61,13 @@ test("fetchOllamaModels marks tool support without thinking support", async () =
 
   try {
     expect(await fetchOllamaModels()).toEqual([
-      { name: "test-model", thinking: false, toolCalling: true },
+      {
+        name: "test-model",
+        completion: false,
+        embedding: false,
+        thinking: false,
+        toolCalling: true,
+      },
     ]);
   } finally {
     ollamaApi.restore();
@@ -55,7 +81,13 @@ test("fetchOllamaModels marks thinking support without tool support", async () =
 
   try {
     expect(await fetchOllamaModels()).toEqual([
-      { name: "test-model", thinking: true, toolCalling: false },
+      {
+        name: "test-model",
+        completion: false,
+        embedding: false,
+        thinking: true,
+        toolCalling: false,
+      },
     ]);
   } finally {
     ollamaApi.restore();

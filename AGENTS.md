@@ -16,7 +16,7 @@ bun run format         # prettier --write
 
 ## Approach
 
-**Translate at the edge, once.** A provider's response is converted to the app's types in that provider's file and nowhere else. `Model` describes what the app cares about (`name`, `toolCalling`, `thinking`), not what any provider returns. A new provider answers the same questions in its own way; the app does not learn each provider's shape.
+**Translate at the edge, once.** A provider's response is converted to the app's types in that provider's file and nowhere else. `Model` describes what the app cares about (`name`, `completion`, `embedding`, `toolCalling`, `thinking`), not what any provider returns. A new provider answers the same questions in its own way; the app does not learn each provider's shape.
 
 **Parse, don't cast.** Every external value starts as `unknown` and earns its type by passing through a `Parser<T>`. Do not use `as` or a type annotation to assert the shape of fetched data. `get` and `post` require a parser, so there is no path to an unvalidated response.
 

@@ -1,21 +1,60 @@
 export const tagsResponse = {
   models: [
     {
-      name: "qwen3:0.6b",
-      model: "qwen3:0.6b",
-      modified_at: "2026-12-05T15:08:30.713288899-06:00",
-      size: 522653767,
+      name: "gemma3:270m",
+      model: "gemma3:270m",
+      modified_at: "2026-12-05T22:04:34.726607796-06:00",
+      size: 291554930,
       digest:
-        "7df6b6e09427a769808717c0a93cadc4ae99ed4eb8bf5ca557c90846becea435",
+        "e7d36fb2c3b3293cfe56d55889867a064b3a2b22e98335f2e6e8a387e081d6be",
+      details: {
+        parent_model:
+          "/Users/ollama/.ollama/models/blobs/sha256-735af2139dc652bf01112746474883d79a52fa1c19038265d363e3d42556f7a2",
+        format: "gguf",
+        family: "gemma3",
+        families: ["gemma3"],
+        parameter_size: "268.10M",
+        quantization_level: "Q8_0",
+        context_length: 32768,
+        embedding_length: 640,
+      },
+      capabilities: ["completion"],
+    },
+    {
+      name: "embeddinggemma:latest",
+      model: "embeddinggemma:latest",
+      modified_at: "2026-12-05T22:01:52.187008179-06:00",
+      size: 621875917,
+      digest:
+        "85462619ee721b466c5927d109d4cb765861907d5417b9109caebc4e614679f1",
+      details: {
+        parent_model: "embeddinggemma:300m-bf16",
+        format: "gguf",
+        family: "gemma3",
+        families: ["gemma3"],
+        parameter_size: "307.58M",
+        quantization_level: "BF16",
+        context_length: 2048,
+        embedding_length: 768,
+      },
+      capabilities: ["embedding"],
+    },
+    {
+      name: "qwen3.8:27b-mlx",
+      model: "qwen3.8:27b-mlx",
+      modified_at: "2026-08-21T15:01:11.684481757-05:00",
+      size: 18174721847,
+      digest:
+        "5642e97495e1a088883805981563dcdc4a040c2f53388b7a41d1f24d3622cf7e",
       details: {
         parent_model: "",
-        format: "gguf",
-        family: "qwen3",
-        families: ["qwen3"],
-        parameter_size: "751.63M",
-        quantization_level: "Q4_K_M",
+        format: "safetensors",
+        family: "",
+        families: null,
+        parameter_size: "",
+        quantization_level: "nvfp4",
       },
-      capabilities: ["completion", "tools", "thinking"],
+      capabilities: ["completion", "vision", "tools", "thinking"],
     },
   ],
 };
