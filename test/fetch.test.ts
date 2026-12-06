@@ -92,7 +92,7 @@ test("get reports unsuccessful HTTP responses", async () => {
     if (!(error instanceof Error)) {
       throw new Error("Expected get to reject");
     }
-    expect(error.message).toBe("Example API failed: 503");
+    expect(error.message).toContain("Example API failed: 503");
   } finally {
     fetchSpy.mockRestore();
   }
@@ -115,7 +115,7 @@ test("post reports unsuccessful HTTP responses", async () => {
     if (!(error instanceof Error)) {
       throw new Error("Expected post to reject");
     }
-    expect(error.message).toBe("Example API failed: 503");
+    expect(error.message).toContain("Example API failed: 503");
   } finally {
     fetchSpy.mockRestore();
   }

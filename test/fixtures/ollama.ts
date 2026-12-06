@@ -58,3 +58,23 @@ export const tagsResponse = {
     },
   ],
 };
+
+export const chatResponse = {
+  model: "qwen3:0.6b",
+  created_at: "2026-12-06T08:30:20.042442851Z",
+  message: {
+    role: "assistant",
+    content: "Hello! How can I assist you today? 😊",
+    thinking:
+      "Okay, the user just said \"Hello!\" to me, so I should respond politely. Let me check if there's anything else they need help with. They might be testing me, or they just want a friendly greeting. I should acknowledge their hello and ask if there's anything specific they need. Keep it simple and open-ended.\n",
+  },
+  done: true,
+  done_reason: "stop",
+  total_duration: 2050147215,
+  load_duration: 849700,
+  prompt_eval_count: 12,
+  prompt_eval_cached_count: 11,
+  prompt_eval_duration: 24442000,
+  eval_count: 83,
+  eval_duration: 2011520000,
+};

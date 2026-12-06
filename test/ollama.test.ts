@@ -1,6 +1,7 @@
 import { describe, expect, spyOn, test } from "bun:test";
-import { fetchOllamaModels } from "ollama";
-import { tagsResponse } from "./fixtures/ollama";
+import { chat, models } from "ollama";
+import type Model from "model";
+import { chatResponse, tagsResponse } from "./fixtures/ollama";
 
 function mockOllamaApi(response: unknown = tagsResponse) {
   const previousApiUrl = process.env.OLLAMA_API_URL;
@@ -22,12 +23,67 @@ function mockOllamaApi(response: unknown = tagsResponse) {
   };
 }
 
-describe("fetchOllamaModels", () => {
+describe("chat", () => {
+  const chatModel: Model = {
+    name: "qwen3:0.6b",
+    completion: true,
+    embedding: false,
+    thinking: true,
+    toolCalling: true,
+  };
+
+  test("sends a non-streaming chat request and returns its parsed reply", async () => {
+    const ollamaApi = mockOllamaApi(chatResponse);
+
+    try {
+      const result = await chat(chatModel, "Hello!", ["Hi there"]);
+
+      expect(ollamaApi.fetchSpy).toHaveBeenCalledWith(
+        "http://ollama.test/api/chat",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            model: "qwen3:0.6b",
+            messages: [
+              { role: "user", content: "Hi there" },
+              { role: "user", content: "Hello!" },
+            ],
+            stream: false,
+          }),
+        },
+      );
+      expect(result).toEqual({
+        message: {
+          role: "assistant",
+          content: "Hello! How can I assist you today? 😊",
+        },
+      });
+    } finally {
+      ollamaApi.restore();
+    }
+  });
+
+  test("rejects models that do not support completion", () => {
+    const ollamaApi = mockOllamaApi(chatResponse);
+
+    try {
+      expect(
+        chat({ ...chatModel, completion: false }, "Hello!"),
+      ).rejects.toThrow("Model does not support completion");
+      expect(ollamaApi.fetchSpy).not.toHaveBeenCalled();
+    } finally {
+      ollamaApi.restore();
+    }
+  });
+});
+
+describe("models", () => {
   test("maps Ollama tag responses to app models", async () => {
     const ollamaApi = mockOllamaApi();
 
     try {
-      expect(await fetchOllamaModels()).toEqual([
+      expect(await models()).toEqual([
         {
           name: "gemma3:270m",
           completion: true,
@@ -61,7 +117,7 @@ describe("fetchOllamaModels", () => {
     });
 
     try {
-      expect(await fetchOllamaModels()).toEqual([
+      expect(await models()).toEqual([
         {
           name: "test-model",
           completion: false,
@@ -81,7 +137,7 @@ describe("fetchOllamaModels", () => {
     });
 
     try {
-      expect(await fetchOllamaModels()).toEqual([
+      expect(await models()).toEqual([
         {
           name: "test-model",
           completion: false,
@@ -99,7 +155,7 @@ describe("fetchOllamaModels", () => {
     const ollamaApi = mockOllamaApi();
 
     try {
-      await fetchOllamaModels();
+      await models();
       expect(ollamaApi.fetchSpy).toHaveBeenCalledWith(
         "http://ollama.test/api/tags",
       );

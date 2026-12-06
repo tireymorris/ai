@@ -1,4 +1,4 @@
-import { fetchOllamaModels } from "ollama";
+import { models } from "ollama";
 
 export default interface Model {
   name: string;
@@ -16,7 +16,7 @@ export class OllamaProvider implements ModelProvider {
   private constructor(public models: Model[]) {}
 
   static async create(): Promise<OllamaProvider> {
-    const models = await fetchOllamaModels();
-    return new OllamaProvider(models);
+    const loadedModels = await models();
+    return new OllamaProvider(loadedModels);
   }
 }

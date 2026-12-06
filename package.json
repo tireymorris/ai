@@ -14,7 +14,7 @@
     "check:types": "bunx tsc --noEmit",
     "check:format": "bunx prettier --check .",
     "check:test": "bun test",
-    "checks": "bun run check:types && bun run check:format && bun run check:test",
+    "checks": "bun check:types && bun check:format && bun check:test",
     "prepare": "git config core.hooksPath .githooks"
   }
 }

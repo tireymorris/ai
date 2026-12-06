@@ -7,12 +7,12 @@ A provider-generic AI client written in TypeScript on Bun. Ollama is the first p
 ```bash
 bun install            # also points git at .githooks via the prepare script
 cp .env.default .env   # required: OLLAMA_API_URL has no fallback
-bun run index.ts       # list the models the provider exposes
-bun run checks         # types, format, tests (what the pre-commit hook and CI run)
-bun run format         # prettier --write
+bun index.ts           # list the models the provider exposes
+bun checks             # types, format, tests (what the pre-commit hook and CI run)
+bun format             # prettier --write
 ```
 
-`bun run checks` must pass before every commit. The pre-commit hook enforces it locally and CI runs the same three checks on every push and pull request.
+`bun checks` must pass before every commit. The pre-commit hook enforces it locally and CI runs the same three checks on every push and pull request.
 
 ## Approach
 

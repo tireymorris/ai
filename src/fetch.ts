@@ -38,7 +38,9 @@ async function fetchAndParse<T>(
       : await globalThis.fetch(input, init);
 
   if (!response.ok) {
-    throw new Error(`${requestLabel} failed: ${response.status}`);
+    throw new Error(
+      `${requestLabel} failed: ${response.status}: ${await response.text()}`,
+    );
   }
 
   const body: unknown = await response.json();
